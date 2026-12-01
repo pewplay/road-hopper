@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Road Hopper</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #6fb84a; --accent: #ffd23f; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="Road Hopper game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Tap or press Up to hop forward. Swipe or use the arrow keys to hop left, right or back. Avoid cars and trains, jump only onto logs in the river, and keep moving forward before the eagle catches you. Each new row is a point.", "controls": [{"input": "Tap / ↑ / Space", "action": "Hop forward"}, {"input": "Swipe / ← → ↓", "action": "Hop sideways or back"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Watch the gap in traffic, not the cars: hop as soon as it opens.", "On the river, plan two logs ahead before you jump.", "When the red light on the railway flashes, a train is coming.", "Trees block your way, so look for a clear path before crossing a road."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
