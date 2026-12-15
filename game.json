@@ -1,16 +1,16 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Road Hopper",
-  "description": "Hop a brave little chick across endless roads, rivers and railway tracks. Dodge traffic, ride logs and beat your best. Free in your browser.",
-  "about": "Road Hopper is an endless arcade game about crossing the road, again and again. You guide a small yellow chick forward one hop at a time across a world that never ends: grassy meadows with trees, busy roads full of cars and vans, rivers where the only way across is to ride the floating logs, and railway tracks where a warning light flashes moments before a train thunders past.\n\nEvery row you cross adds one point. Traffic gets faster and denser the further you go, and you cannot wait forever: the view keeps creeping forward, and if you stay still for too long, or fall too far behind, an eagle swoops down. On the river, logs carry you sideways, so do not let them take you off the edge.\n\nCollect the coins scattered on the grass along the way and try to beat your record. Tap or press up to hop forward, swipe or use the arrow keys to move sideways or step back.",
-  "howToPlay": "Tap or press Up to hop forward. Swipe or use the arrow keys to hop left, right or back. Avoid cars and trains, jump only onto logs in the river, and keep moving forward before the eagle catches you. Each new row is a point.",
+  "description": "Hop a brave little chick across endless roads, rivers and railway tracks. Dodge traffic, ride logs and beat your best in Gentle, Classic or Swift. Free in your browser.",
+  "about": "Road Hopper is an endless arcade game about crossing the road, again and again. You guide a small yellow chick forward one hop at a time across a world that never ends: grassy meadows with trees, busy roads full of cars and vans, rivers where the only way across is to ride the floating logs, and railway tracks where warning signs flash moments before a train thunders past.\n\nEvery row you cross adds one point. Traffic gets faster and denser the further you go, and you cannot wait forever: the view keeps creeping forward, the eagle's shadow grows over you, and if you stay still for too long, or fall too far behind, it swoops down. On the river, logs carry you sideways, so do not let them take you off the edge.\n\nCollect the coins scattered on the grass along the way and try to beat your record. Play Gentle for slower traffic and a patient eagle, Classic for the original endless crossing, or Swift for faster traffic where every row counts half again. Your run is saved as you go, so you can continue where you left off. Tap or press up to hop forward, swipe, use the arrow keys or the on-screen pad to move sideways or step back.",
+  "howToPlay": "Tap or press Up to hop forward. Swipe, use the arrow keys or the on-screen pad to hop left, right or back. Avoid cars and trains, jump only onto logs in the river, and keep moving forward before the eagle catches you. Each new row is a point.",
   "controls": [
     {
       "input": "Tap / ↑ / Space",
       "action": "Hop forward"
     },
     {
-      "input": "Swipe / ← → ↓",
+      "input": "Swipe / ← → ↓ / pad",
       "action": "Hop sideways or back"
     },
     {
@@ -21,8 +21,9 @@
   "tips": [
     "Watch the gap in traffic, not the cars: hop as soon as it opens.",
     "On the river, plan two logs ahead before you jump.",
-    "When the red light on the railway flashes, a train is coming.",
-    "Trees block your way, so look for a clear path before crossing a road."
+    "When the warning signs on the railway flash, a train is coming.",
+    "Trees block your way, so look for a clear path before crossing a road.",
+    "When the eagle's shadow grows over you, hop forward at once."
   ],
   "faq": [
     {
@@ -31,11 +32,19 @@
     },
     {
       "question": "Why did an eagle catch me?",
-      "answer": "The view slowly moves forward. If you stay still too long or fall too far behind, the eagle takes you."
+      "answer": "The view slowly moves forward. If you stay still too long or fall too far behind, the eagle takes you — watch for its growing shadow and the warning."
     },
     {
       "question": "What are the coins for?",
       "answer": "They are a bonus to collect: your total is saved and shown in the menu."
+    },
+    {
+      "question": "What is the difference between Gentle, Classic and Swift?",
+      "answer": "Gentle has slower traffic and a more patient eagle. Classic is the original endless crossing. Swift has faster traffic and a keener eagle, and every row counts half again (×1.5 points). Each mode keeps its own best."
+    },
+    {
+      "question": "Can I continue a run later?",
+      "answer": "Yes. Your crossing is saved as you hop, and the Continue button on the start screen resumes it exactly where you left off."
     }
   ],
   "category": "Arcade",
@@ -49,11 +58,11 @@
   "author": "PewPlay",
   "playMode": "SinglePlayer",
   "orientation": "any",
-  "cover": "cover.jpg",
+  "cover": "cover.png",
   "screenshots": [
-    "screenshots/1.jpg",
-    "screenshots/2.jpg",
-    "screenshots/3.jpg"
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
   ],
   "added": "2026-12-01",
   "draft": false
