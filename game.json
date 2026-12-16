@@ -2,20 +2,28 @@
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Road Hopper",
   "description": "Hop a brave little chick across endless roads, rivers and railway tracks. Dodge traffic, ride logs and beat your best in Gentle, Classic or Swift. Free online.",
-  "about": "Road Hopper is an endless arcade game about crossing the road, again and again. You guide a small yellow chick forward one hop at a time across a world that never ends: grassy meadows with trees, busy roads full of cars and vans, rivers where the only way across is to ride the floating logs, and railway tracks where warning signs flash moments before a train thunders past.\n\nEvery row you cross adds one point. Traffic gets faster and denser the further you go, and you cannot wait forever: the view keeps creeping forward, the eagle's shadow grows over you, and if you stay still for too long, or fall too far behind, it swoops down. On the river, logs carry you sideways, so do not let them take you off the edge.\n\nCollect the coins scattered on the grass along the way and try to beat your record. Play Gentle for slower traffic and a patient eagle, Classic for the original endless crossing, or Swift for faster traffic where every row counts half again. Your run is saved as you go, so you can continue where you left off. Tap or press up to hop forward, swipe, use the arrow keys or the on-screen pad to move sideways or step back.",
-  "howToPlay": "Tap or press Up to hop forward. Swipe, use the arrow keys or the on-screen pad to hop left, right or back. Avoid cars and trains, jump only onto logs in the river, and keep moving forward before the eagle catches you. Each new row is a point.",
+  "about": "Road Hopper is an endless arcade game about crossing the road, again and again. You guide a small yellow chick forward one hop at a time across a world that never ends: grassy meadows with trees, busy roads full of cars and vans, rivers where the only way across is to ride the floating logs, and railway tracks where warning signs flash moments before a train thunders past.\n\nEvery row you cross adds one point. Traffic gets faster and denser the further you go, and you cannot wait forever: the view keeps creeping forward, the eagle's shadow grows over you, and if you stay still for too long, or fall too far behind, it swoops down. On the river, logs carry you sideways, so do not let them take you off the edge.\n\nCollect the coins scattered on the grass along the way and try to beat your record. Play Gentle for slower traffic and a patient eagle, Classic for the original endless crossing, or Swift for faster traffic where every row counts half again. Your run is saved as you go, so you can continue where you left off. Tap or press up to hop forward, swipe or use the arrow keys to move sideways or step back; on touch screens a faint hop pad also appears in the bottom-right corner. The scoreboard at the top shows your rows, best and coins, and the red button in the top-right corner switches to fullscreen.",
+  "howToPlay": "Tap or press Up to hop forward. Swipe or use the arrow keys to hop left, right or back — on touch screens a faint hop pad in the bottom-right corner does the same. Avoid cars and trains, jump only onto logs in the river, and keep moving forward before the eagle catches you. Each new row is a point.",
   "controls": [
     {
       "input": "Tap / ↑ / Space",
       "action": "Hop forward"
     },
     {
-      "input": "Swipe / ← → ↓ / pad",
+      "input": "Swipe / ← → ↓",
       "action": "Hop sideways or back"
+    },
+    {
+      "input": "On-screen pad (touch only)",
+      "action": "Hop in any direction"
     },
     {
       "input": "Esc / P",
       "action": "Pause"
+    },
+    {
+      "input": "Red button (top-right)",
+      "action": "Fullscreen on/off"
     }
   ],
   "tips": [
@@ -45,6 +53,10 @@
     {
       "question": "Can I continue a run later?",
       "answer": "Yes. Your crossing is saved as you hop, and the Continue button on the start screen resumes it exactly where you left off."
+    },
+    {
+      "question": "Can I play Road Hopper on a phone or tablet?",
+      "answer": "Yes. Tap to hop forward and swipe to hop sideways or back, or use the faint hop pad in the bottom-right corner. The meadow fits both portrait and landscape screens."
     }
   ],
   "category": "Arcade",
