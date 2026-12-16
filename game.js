@@ -7,11 +7,15 @@
  * forward and an eagle takes you if you idle too long or fall too
  * far behind. Lane mix, speeds, collision margins and the old
  * saves (best / coins / muted) are the original ones.
+ * Zero-bar HUD: mode top-left (doubles as the eagle warning), big
+ * Rows/Best/Coins scoreboard top-centre, red fullscreen +
+ * pause/sound top-right (also in the menu); the hop pad is
+ * touch-only and ghost-semitransparent at rest.
  * Revision: common pp-start/pp-panel shell, light/dark meadow,
  * three modes (Gentle slower traffic + patient eagle / Classic the
  * original numbers / Swift x1.5 faster with a keener eagle),
  * buffered hops (a tap during a hop is queued, not dropped),
- * explained blocked hops, eagle shadow + warning chip before it
+ * explained blocked hops, eagle shadow + warning panel before it
  * strikes, train warning signs at both edges, Continue autosave
  * of the whole run, fixed-step simulation at 120 Hz, true pause
  * (the old lose-jingle timer fired during pause), grass lanes
@@ -65,10 +69,12 @@
   var ctx = canvas.getContext('2d');
   var $ = function (id) { return document.getElementById(id); };
   var ui = {
-    hud: $('hud'), chipScore: $('chip-score'), chipBest: $('chip-best'),
-    chipCoins: $('chip-coins'), chipEagle: $('chip-eagle'),
+    hudMode: $('hud-mode'), hudModeName: $('hud-mode-name'), hudModeSub: $('hud-mode-sub'),
+    scoreboard: $('scoreboard'), sbRows: $('sb-rows'), sbBest: $('sb-best'),
+    sbCoins: $('sb-coins'), sbPoints: $('sb-points'),
     msg: $('msg'), keysHint: $('keys-hint'),
     corner: $('corner'), btnPause: $('btn-pause'), btnSound: $('btn-sound'),
+    btnFs: $('btn-fullscreen'),
     pad: $('pad'), sr: $('sr-status'), start: $('start'), record: $('record'),
     btnContinue: $('btn-continue'),
     overlay: $('overlay'), ovTitle: $('ov-title'), ovName: $('ov-name'),
@@ -275,8 +281,9 @@
   }
 
   function showGameUi(on) {
-    ui.hud.classList.toggle('hidden', !on);
-    ui.corner.classList.toggle('hidden', !on);
+    /* corner (fullscreen/pause/sound) stays visible in the menu too */
+    ui.hudMode.classList.toggle('hidden', !on);
+    ui.scoreboard.classList.toggle('hidden', !on);
     ui.pad.classList.toggle('hidden', !on);
     ui.keysHint.classList.toggle('hidden', !on);
     ui.start.classList.toggle('hidden', on);
@@ -291,7 +298,7 @@
     state = 'playing';
     ui.overlay.classList.add('hidden');
     showGameUi(true);
-    hudCache = '';
+    hudCache = ''; syncHud(false);
     announce('Road Hopper ' + conf().label + '. Hop forward!');
     canvas.focus && canvas.focus();
   }
@@ -312,7 +319,7 @@
     state = 'playing';
     ui.overlay.classList.add('hidden');
     showGameUi(true);
-    hudCache = '';
+    hudCache = ''; syncHud(false);
     say('Back at row ' + rows + ' — keep hopping!', true);
   }
   function toMenu() {
@@ -550,7 +557,7 @@
       }
     }
 
-    /* Eagle: warning first (shadow + chip), then the strike */
+    /* Eagle: warning first (shadow + mode panel), then the strike */
     var eagleNear = idleT > conf().idle - 4 || hero.y < camY - 0.8;
     if (eagleNear && !eagleWarned) {
       eagleWarned = true;
@@ -571,14 +578,19 @@
   }
 
   function syncHud(eagleNear) {
-    var key = rows + '|' + points() + '|' + coinsRun + '|' + (eagleNear ? 1 : 0) + '|' + bests[mode];
+    var key = mode + '|' + rows + '|' + points() + '|' + coinsRun + '|' +
+      (eagleNear ? 1 : 0) + '|' + bests[mode];
     if (key === hudCache) return;
     hudCache = key;
-    ui.chipScore.textContent = '▲ ' + rows + ' rows' +
-      (conf().mult > 1 ? ' · ' + points() + ' pts' : '');
-    ui.chipBest.textContent = '★ Best ' + Math.max(bests[mode], points());
-    ui.chipCoins.textContent = '● ' + coinsRun + ' coins';
-    ui.chipEagle.classList.toggle('hidden', !eagleNear);
+    ui.sbRows.textContent = rows;
+    ui.sbBest.textContent = '★ Best ' + Math.max(bests[mode], points());
+    ui.sbCoins.textContent = coinsRun;
+    ui.sbPoints.textContent = conf().mult > 1 ? points() + ' pts (×1.5)' : '';
+    ui.hudModeName.textContent = eagleNear ? '⚠ Eagle!' : conf().label;
+    ui.hudModeSub.textContent = eagleNear ? 'Hop forward — now!'
+      : conf().mult > 1 ? 'Every row counts ×1.5'
+      : mode === 'gentle' ? 'Slower traffic, patient eagle' : '1 point per row';
+    ui.hudMode.classList.toggle('eagle', !!eagleNear);
   }
 
   /* Geometry: original 9-column field, slightly squashed rows */
@@ -1021,17 +1033,33 @@
       }
       if (y === hero.y) drawHero();
     }
-    /* Side shade: the meadow edges, with fence posts */
-    ctx.fillStyle = dark ? 'rgba(6,16,10,.5)' : 'rgba(10,30,12,.34)';
+    /* Meadow edges: a light shade so traffic stays readable as it
+       approaches, a fence along the field, and trees/flowers in the
+       margins of grass lanes so wide screens stay full of meadow. */
+    ctx.fillStyle = dark ? 'rgba(6,16,10,.34)' : 'rgba(10,30,12,.18)';
     ctx.fillRect(0, 0, x0, H);
     ctx.fillRect(x0 + COLS * c, 0, W - x0 - COLS * c, H);
-    if (x0 > 26) {
-      ctx.fillStyle = dark ? 'rgba(90,60,35,.9)' : 'rgba(107,68,38,.9)';
-      for (var fy = (camY * lh) % lh - lh; fy < H; fy += lh) {
-        ctx.fillRect(x0 - 7, fy, 5, lh * 0.62);
-        ctx.fillRect(x0 + COLS * c + 2, fy, 5, lh * 0.62);
+    if (x0 > 60) {
+      for (y = last; y >= first; y--) {
+        L = laneAt(y);
+        if (!L || L.type !== 'grass') continue;
+        var my = toScreen(0, y).y;
+        if (hash(y * 13 + 5) < 0.62) {
+          drawTree(24 + hash(y * 29 + 1) * (x0 - 52), my, c * 0.92, dark);
+        }
+        if (hash(y * 17 + 9) < 0.62) {
+          drawTree(x0 + COLS * c + 28 + hash(y * 37 + 3) * (W - x0 - COLS * c - 56), my, c * 0.92, dark);
+        }
       }
-      ctx.fillRect(x0 - 7, 0, 5, 3);
+    }
+    if (x0 > 26) {
+      ctx.fillStyle = dark ? 'rgba(90,60,35,.95)' : 'rgba(107,68,38,.95)';
+      ctx.fillRect(x0 - 6, 0, 3, H);
+      ctx.fillRect(x0 + COLS * c + 3, 0, 3, H);
+      for (var fy = (camY * lh) % lh - lh; fy < H; fy += lh) {
+        ctx.fillRect(x0 - 8, fy, 6, lh * 0.62);
+        ctx.fillRect(x0 + COLS * c + 2, fy, 6, lh * 0.62);
+      }
     }
     /* Railway warning signs, above the side shade */
     for (y = last; y >= first; y--) {
@@ -1091,14 +1119,19 @@
       var el = $(b[0]);
       el.addEventListener('pointerdown', function (e) {
         e.preventDefault();
+        el.classList.add('on');
         Snd.init();
         hop(b[1], b[2]);
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+        el.addEventListener(ev, function () { el.classList.remove('on'); });
       });
       el.addEventListener('click', function (e) { e.preventDefault(); });
     });
 
   document.addEventListener('keydown', function (e) {
     var code = e.code;
+    if (code === 'Escape' && fsElement()) return; /* Esc exits fullscreen, no pause */
     if (code === 'Escape' || code === 'KeyP') {
       if (state === 'playing') { e.preventDefault(); pause(); }
       else if (state === 'paused') { e.preventDefault(); resume(); }
@@ -1128,6 +1161,43 @@
     syncSoundBtn();
     announce(Snd.muted ? 'Sound off' : 'Sound on');
   });
+  /* Fullscreen: red button in game, also in menu. Safari iPhone has
+     no element fullscreen: button stays hidden. A refused request
+     (iframe without allowfullscreen) hides it too. */
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { ui.btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) ui.btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  ui.btnFs.addEventListener('click', function (e) {
+    e.currentTarget.blur();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { ui.btnFs.classList.add('hidden'); });
+    } catch (err) { ui.btnFs.classList.add('hidden'); }
+  });
+  [ui.btnFs, ui.btnPause, ui.btnSound].forEach(function (b) {
+    b.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  });
+
+  /* Touch controls only where touch is real: coarse pointer, or the
+     first actual touch. Desktop keeps keys/tap/swipe, no pad. */
+  function markTouch() { document.body.classList.add('touch'); }
+  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) markTouch();
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch') markTouch();
+  }, true);
+
   $('btn-gentle').addEventListener('click', function () { start('gentle'); });
   $('btn-classic').addEventListener('click', function () { start('classic'); });
   $('btn-swift').addEventListener('click', function () { start('swift'); });

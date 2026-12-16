@@ -6,13 +6,15 @@ Hop a brave little chick across endless roads, rivers and railway tracks. Dodge 
 
 ## How to play
 
-Tap or press Up to hop forward. Swipe, use the arrow keys or the on-screen pad to hop left, right or back. Avoid cars and trains, jump only onto logs in the river, and keep moving forward before the eagle catches you. Each new row is a point.
+Tap or press Up to hop forward. Swipe or use the arrow keys to hop left, right or back — on touch screens a faint hop pad in the bottom-right corner does the same. Avoid cars and trains, jump only onto logs in the river, and keep moving forward before the eagle catches you. Each new row is a point. The scoreboard at the top shows rows, best and coins; the red button top-right is fullscreen.
 
 | Input | Action |
 |---|---|
 | Tap / ↑ / Space | Hop forward |
-| Swipe / ← → ↓ / pad | Hop sideways or back |
+| Swipe / ← → ↓ | Hop sideways or back |
+| On-screen pad (touch only) | Hop in any direction |
 | Esc / P | Pause |
+| Red button (top-right) | Fullscreen on/off |
 
 ## Run it locally
 
