@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Road Hopper",
-  "description": "Hop a brave little chick across endless roads, rivers and railway tracks. Dodge traffic, ride logs and beat your best in Gentle, Classic or Swift. Free online.",
-  "about": "Road Hopper is an endless arcade game about crossing the road, again and again. You guide a small yellow chick forward one hop at a time across a world that never ends: grassy meadows with trees, busy roads full of cars and vans, rivers where the only way across is to ride the floating logs, and railway tracks where warning signs flash moments before a train thunders past.\n\nEvery row you cross adds one point. Traffic gets faster and denser the further you go, and you cannot wait forever: the view keeps creeping forward, the eagle's shadow grows over you, and if you stay still for too long, or fall too far behind, it swoops down. On the river, logs carry you sideways, so do not let them take you off the edge.\n\nCollect the coins scattered on the grass along the way and try to beat your record. Play Gentle for slower traffic and a patient eagle, Classic for the original endless crossing, or Swift for faster traffic where every row counts half again. Your run is saved as you go, so you can continue where you left off. Tap or press up to hop forward, swipe or use the arrow keys to move sideways or step back; on touch screens a faint hop pad also appears in the bottom-right corner. The scoreboard at the top shows your rows, best and coins, and the red button in the top-right corner switches to fullscreen.",
-  "howToPlay": "Tap or press Up to hop forward. Swipe or use the arrow keys to hop left, right or back — on touch screens a faint hop pad in the bottom-right corner does the same. Avoid cars and trains, jump only onto logs in the river, and keep moving forward before the eagle catches you. Each new row is a point.",
+  "seoTitle": "Road Hopper: Free Endless Road Crossing Game",
+  "description": "Road Hopper is a free online arcade game: hop a little chick across roads, rivers and railway tracks, dodge traffic and collect coins as you go.",
+  "about": "Road Hopper is an endless arcade game about crossing the road, again and again. You guide a small yellow chick forward one hop at a time across a world that never ends: grassy meadows with trees, busy roads full of cars and vans, rivers where the only way across is to ride the floating logs, and railway tracks where warning signs flash moments before a train thunders past.\n\nEvery row you cross adds one point. Traffic gets faster and denser the further you go, and you cannot wait forever: the view keeps creeping forward, the eagle's shadow grows over you, and if you stay still for too long, or fall too far behind, it swoops down. On the river, logs carry you sideways, so do not let them take you off the edge.\n\nCollect the coins scattered on the grass along the way and try to beat your record. Play Gentle for slower traffic and a patient eagle, Classic for the original endless crossing, or Swift for faster traffic where every row counts half again. Your run is saved as you go, so you can continue where you left off. Tap or press up to hop forward, swipe or use the arrow keys to move sideways or step back; on touch screens a faint hop pad also appears in the bottom-right corner. The scoreboard at the top shows your rows, best and coins.",
+  "howToPlay": "Road Hopper is an endless arcade game where you guide a chick as far forward as you can. Tap or press Up to hop ahead, and swipe or use the arrow keys to move left, right or back. On touch screens a faint hop pad also works. Dodge cars and trains, watch for railway warning signs, and cross rivers by jumping onto floating logs.\n\nEach new row scores a point, and coins can be collected on the grass. Keep moving, because an eagle will catch you if you wait too long or fall too far behind. Gentle has slower traffic, Classic is the original, and Swift is faster with rows worth 1.5 points. Your run is saved so you can continue later.",
   "controls": [
     {
       "input": "Tap / ↑ / Space",
@@ -34,6 +35,10 @@
     "When the eagle's shadow grows over you, hop forward at once."
   ],
   "faq": [
+    {
+      "question": "How do you play Road Hopper?",
+      "answer": "Hop the chick forward one row at a time, timing each jump through traffic, over river logs and across railway tracks. Go as far as you can and try to beat your record."
+    },
     {
       "question": "Is Road Hopper free to play?",
       "answer": "Yes. Road Hopper is free and runs in your browser, with no download or account."
